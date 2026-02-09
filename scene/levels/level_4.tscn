@@ -1,0 +1,12 @@
+[gd_scene format=4 uid="uid://bpi47xurf6172"]
+
+[ext_resource type="Script" uid="uid://b4vn274ib2u16" path="res://script/level.gd" id="1_0c5m3"]
+[ext_resource type="TileSet" uid="uid://4gmkkevi0oa4" path="res://asset/tileset.res" id="2_y0flt"]
+
+[node name="Level4" type="Node2D" unique_id=1881457250]
+script = ExtResource("1_0c5m3")
+metadata/_custom_type_script = "uid://b4vn274ib2u16"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2124848547]
+tile_map_data = PackedByteArray("AAD8/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAD8//3/AAAAAAAAAAD9//3/AAAAAAAAAAD+//3/AAAAAAAAAAD///3/AAAAAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAAACAP3/AAAAAAAAAAADAP3/AAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAHAAAAAAABAAEAAAAIAAAAAAABAAEAAAAJAAAAAAABAAEAAAA=")
+tile_set = ExtResource("2_y0flt")

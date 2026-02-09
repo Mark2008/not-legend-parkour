@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://2ji8udlh41g3"]
+
+[ext_resource type="Script" uid="uid://c5h4yomgaetfc" path="res://script/player.gd" id="1_hjaqi"]
+[ext_resource type="Texture2D" uid="uid://bimrevs2ld4sg" path="res://asset/amola_idle.png" id="2_fvtld"]
+[ext_resource type="Texture2D" uid="uid://bxyl0hic1m272" path="res://asset/amola_jump.png" id="3_fvtld"]
+[ext_resource type="AudioStream" uid="uid://bowi77exjo2lt" path="res://asset/dragon-studio-simple-whoosh-382724.mp3" id="4_ct4mp"]
+[ext_resource type="AudioStream" uid="uid://byud7a4aqrrw2" path="res://asset/homemade_sfx-slap-hurt-pain-sound-effect-262618.mp3" id="5_s4jxa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjaqi"]
+size = Vector2(14, 24)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hjaqi"]
+load_path = "res://.godot/imported/amola_run.png-8df9a698c1457d059eb885c17fbd3122.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ct4mp"]
+atlas = SubResource("CompressedTexture2D_hjaqi")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4jxa"]
+atlas = SubResource("CompressedTexture2D_hjaqi")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh5ij"]
+atlas = SubResource("CompressedTexture2D_hjaqi")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp4bs"]
+atlas = SubResource("CompressedTexture2D_hjaqi")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2vtq"]
+atlas = SubResource("CompressedTexture2D_hjaqi")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fvbb"]
+atlas = SubResource("CompressedTexture2D_hjaqi")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml7e8"]
+atlas = SubResource("CompressedTexture2D_hjaqi")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fvtld"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fvtld")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fvtld")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ct4mp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4jxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oh5ij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hp4bs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2vtq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fvbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ml7e8")
+}],
+"loop": true,
+"name": &"run",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s4jxa"]
+size = Vector2(18, 26)
+
+[node name="Player" type="CharacterBody2D" unique_id=2016638528]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_hjaqi")
+metadata/_custom_type_script = "uid://c5h4yomgaetfc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1996330538]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_hjaqi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=769470087]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_fvtld")
+animation = &"jump"
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=1769304899]
+stream = ExtResource("4_ct4mp")
+
+[node name="SlainSound" type="AudioStreamPlayer" parent="." unique_id=1848634463]
+stream = ExtResource("5_s4jxa")
+
+[node name="KillChecker" type="Area2D" parent="." unique_id=963236887]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillChecker" unique_id=903848647]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_s4jxa")
+
+[connection signal="area_entered" from="KillChecker" to="." method="_on_kill_checker_area_entered"]

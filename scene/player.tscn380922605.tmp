@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://2ji8udlh41g3"]
+
+[ext_resource type="Script" uid="uid://c5h4yomgaetfc" path="res://script/player.gd" id="1_hjaqi"]
+[ext_resource type="Texture2D" uid="uid://72jd3txh5y3q" path="res://asset/character.png" id="1_xo3ru"]
+[ext_resource type="Texture2D" uid="uid://do1j6n75fov5" path="res://asset/character_sprite.png" id="2_hjaqi"]
+[ext_resource type="Script" uid="uid://cewu6g77llr8x" path="res://script/draggable.gd" id="4_ct4mp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjaqi"]
+size = Vector2(14, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvtld"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ct4mp"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4jxa"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh5ij"]
+atlas = ExtResource("2_hjaqi")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hp4bs"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xo3ru")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_fvtld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ct4mp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4jxa")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_oh5ij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4jxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ct4mp")
+}],
+"loop": true,
+"name": &"run",
+"speed": 20.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=998101977]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_hjaqi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1996330538]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_hjaqi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=769470087]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_hp4bs")
+animation = &"run"
+frame_progress = 0.24325399
+
+[node name="DragComponent" type="Node" parent="." unique_id=419789286]
+script = ExtResource("4_ct4mp")
+metadata/_custom_type_script = "uid://cewu6g77llr8x"

@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://ba2xmkrea0xjc"]
+
+[ext_resource type="Script" uid="uid://ptjuwkfh7q02" path="res://script/flag.gd" id="1_i00u6"]
+[ext_resource type="Texture2D" uid="uid://dh1h2c8ds2f3y" path="res://asset/flag.png" id="1_u73q0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i00u6"]
+atlas = ExtResource("1_u73q0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0loj0"]
+atlas = ExtResource("1_u73q0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jch66"]
+atlas = ExtResource("1_u73q0")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w082h"]
+atlas = ExtResource("1_u73q0")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ts2eq"]
+atlas = ExtResource("1_u73q0")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bu6tw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i00u6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0loj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jch66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w082h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ts2eq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u73q0"]
+size = Vector2(20, 26)
+
+[node name="Flag" type="Area2D" unique_id=371391586]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_i00u6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1018674866]
+texture_filter = 1
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_bu6tw")
+frame_progress = 0.35924184
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=97529151]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_u73q0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
