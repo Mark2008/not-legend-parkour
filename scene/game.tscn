@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://f0u3lt1pmcma" path="res://script/game.gd" id="1_xwcet"]
 [ext_resource type="PackedScene" uid="uid://2ji8udlh41g3" path="res://scene/player.tscn" id="2_33cqm"]
 [ext_resource type="Script" uid="uid://etiuur1rwku5" path="res://script/level_indicator.gd" id="3_33cqm"]
+[ext_resource type="Shader" uid="uid://blggetuqnmyn7" path="res://asset/blur.gdshader" id="3_jrd6n"]
 [ext_resource type="Script" uid="uid://c15r2i2aov2tx" path="res://script/dev_tool.gd" id="3_yq8tf"]
 [ext_resource type="Script" uid="uid://tbo6ytofb7c0" path="res://script/level_manager.gd" id="4_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://df7svgwckgwi8" path="res://scene/levels/level_3.tscn" id="6_ll5lq"]
@@ -13,22 +14,18 @@
 [ext_resource type="PackedScene" uid="uid://bwk3kvhjt7dw2" path="res://scene/levels/level_5.tscn" id="9_ym5sv"]
 [ext_resource type="PackedScene" uid="uid://jlwfj3w2vndg" path="res://scene/levels/level_6.tscn" id="10_sng2h"]
 [ext_resource type="PackedScene" uid="uid://4teruruk3dlo" path="res://scene/levels/level_7.tscn" id="11_5g16k"]
+[ext_resource type="PackedScene" uid="uid://b817o4ibymcvv" path="res://scene/levels/level_8.tscn" id="12_ve786"]
+[ext_resource type="PackedScene" uid="uid://c8y3flw8gi4ss" path="res://scene/levels/level_9.tscn" id="13_0lu6w"]
 [ext_resource type="AudioStream" uid="uid://dm0orup322y32" path="res://asset/Chopin_-_Nocturne_op.9_No.2_128k.mp3" id="14_81276"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_dbls1"]
-font_size = 30
-shadow_size = 12
-
-[sub_resource type="LabelSettings" id="LabelSettings_33cqm"]
-font_size = 50
-shadow_size = 12
+[ext_resource type="PackedScene" uid="uid://b5tgmk5wep44k" path="res://scene/levels/level_10.tscn" id="14_i6gbm"]
+[ext_resource type="PackedScene" uid="uid://c041dj0vlv5ha" path="res://scene/levels/level_11.tscn" id="15_ux4dc"]
 
 [sub_resource type="Animation" id="Animation_33cqm"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VBoxContainer/Lvl:modulate")
+tracks/0/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/Lvl:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -40,7 +37,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("VBoxContainer/Title:modulate")
+tracks/1/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/Title:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -52,7 +49,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("VBoxContainer/Lvl:visible")
+tracks/2/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/Lvl:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -64,7 +61,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("VBoxContainer/Title:visible")
+tracks/3/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/Title:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -73,19 +70,55 @@ tracks/3/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PanelContainer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PanelContainer:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.5]
+}
 
 [sub_resource type="Animation" id="Animation_xwcet"]
 resource_name = "new_animation"
-length = 4.5
+length = 5.0
 step = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VBoxContainer/Lvl:modulate")
+tracks/0/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/Lvl:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 4, 4.5),
+"times": PackedFloat32Array(0.5, 1, 4, 4.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -93,7 +126,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("VBoxContainer/Title:modulate")
+tracks/1/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/Title:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -105,7 +138,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("VBoxContainer/Lvl:visible")
+tracks/2/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/Lvl:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -117,7 +150,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("VBoxContainer/Title:visible")
+tracks/3/path = NodePath("PanelContainer/MarginContainer/VBoxContainer/Title:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -126,12 +159,60 @@ tracks/3/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PanelContainer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 4, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PanelContainer:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 4.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ColorRect:material:shader_parameter/blur_amount")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5, 4.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.5, 1.5, 0.0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p1ry8"]
 _data = {
 &"RESET": SubResource("Animation_33cqm"),
 &"new_animation": SubResource("Animation_xwcet")
 }
+
+[sub_resource type="LabelSettings" id="LabelSettings_dbls1"]
+font_size = 30
+shadow_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_33cqm"]
+font_size = 50
+shadow_size = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jhlss"]
+shader = ExtResource("3_jrd6n")
+shader_parameter/blur_amount = 1.5
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qpk70"]
 
@@ -152,36 +233,52 @@ grow_vertical = 2
 script = ExtResource("3_33cqm")
 metadata/_custom_type_script = "uid://etiuur1rwku5"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/LevelIndicator" unique_id=198466766]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/LevelIndicator" unique_id=1352722714]
+libraries/ = SubResource("AnimationLibrary_p1ry8")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/LevelIndicator" unique_id=1670137061]
+z_index = 1
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 14
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -25.0
-offset_top = -25.0
-offset_right = 25.0
-offset_bottom = 25.0
+offset_top = -57.5
+offset_bottom = 57.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Lvl" type="Label" parent="CanvasLayer/LevelIndicator/VBoxContainer" unique_id=403546336]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/LevelIndicator/PanelContainer" unique_id=1833690652]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/LevelIndicator/PanelContainer/MarginContainer" unique_id=198466766]
+layout_mode = 2
+
+[node name="Lvl" type="Label" parent="CanvasLayer/LevelIndicator/PanelContainer/MarginContainer/VBoxContainer" unique_id=403546336]
 layout_mode = 2
 text = "level 1"
 label_settings = SubResource("LabelSettings_dbls1")
 horizontal_alignment = 1
 
-[node name="Title" type="Label" parent="CanvasLayer/LevelIndicator/VBoxContainer" unique_id=1452820188]
+[node name="Title" type="Label" parent="CanvasLayer/LevelIndicator/PanelContainer/MarginContainer/VBoxContainer" unique_id=1452820188]
 layout_mode = 2
 text = "The Beginning"
 label_settings = SubResource("LabelSettings_33cqm")
 horizontal_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/LevelIndicator" unique_id=1352722714]
-libraries/ = SubResource("AnimationLibrary_p1ry8")
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/LevelIndicator" unique_id=1241631975]
+material = SubResource("ShaderMaterial_jhlss")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="DevTool" type="Control" parent="CanvasLayer" unique_id=622363862]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -227,7 +324,7 @@ text = "reset"
 
 [node name="LevelManager" type="Node2D" parent="." unique_id=1700020625]
 script = ExtResource("4_p1ry8")
-levels = Array[PackedScene]([ExtResource("1_dbls1"), ExtResource("6_qpk70"), ExtResource("6_ll5lq"), ExtResource("7_17rxn"), ExtResource("9_ym5sv"), ExtResource("10_sng2h"), ExtResource("11_5g16k")])
+levels = Array[PackedScene]([ExtResource("1_dbls1"), ExtResource("6_qpk70"), ExtResource("6_ll5lq"), ExtResource("7_17rxn"), ExtResource("9_ym5sv"), ExtResource("10_sng2h"), ExtResource("11_5g16k"), ExtResource("12_ve786"), ExtResource("13_0lu6w"), ExtResource("14_i6gbm"), ExtResource("15_ux4dc")])
 metadata/_custom_type_script = "uid://tbo6ytofb7c0"
 
 [node name="Player" parent="." unique_id=2016638528 instance=ExtResource("2_33cqm")]

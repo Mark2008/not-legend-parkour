@@ -1,8 +1,8 @@
 extends Control
 class_name LevelIndicator
 
-@onready var lvl: Label = $VBoxContainer/Lvl
-@onready var title: Label = $VBoxContainer/Title
+@onready var lvl: Label = $PanelContainer/MarginContainer/VBoxContainer/Lvl
+@onready var title: Label = $PanelContainer/MarginContainer/VBoxContainer/Title
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 

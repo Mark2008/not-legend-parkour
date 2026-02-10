@@ -21,7 +21,23 @@ var last_coll_down := false
 
 var on_floor := false
 
+
+var dev_dragging := false
+
+
 func _physics_process(delta: float) -> void:
+	## dev tool (dragging)
+	#if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		#if not dev_dragging and is_mouse_on_me():
+			#dev_dragging = true
+	#else:
+		#dev_dragging = false
+	#if dev_dragging:
+		#global_position = get_global_mouse_position()
+		#return
+	
+	
+	# physics
 	var mv := Input.get_axis("move_left", "move_right")
 	
 	if is_on_floor_manual():
@@ -98,6 +114,21 @@ func _physics_process(delta: float) -> void:
 		#
 		#if abs(col.get_normal().x) > 0.8 :
 			#velocity.x = x_magnitude * col.get_normal().x * 0.5
+
+
+func is_mouse_on_me() -> bool:
+	var space := get_world_2d().direct_space_state
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = get_global_mouse_position()
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+	query.collision_mask = collision_layer
+
+	var result = space.intersect_point(query)
+	for r in result:
+		if r.collider == self:
+			return true
+	return false
 
 
 func is_on_floor_manual() -> bool:

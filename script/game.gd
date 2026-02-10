@@ -42,7 +42,7 @@ func goto_level(lvl_idx: int) -> void:
 	camera_2d.position_smoothing_enabled = true
 
 	# killzone
-	kill_zone.position.y = level_manager.get_camera_cap_bottom() + 100
+	kill_zone.position.y = level_manager.get_camera_cap_bottom()
 
 func flag_capture() -> void:
 	next_level()
