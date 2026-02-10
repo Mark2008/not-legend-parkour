@@ -5,7 +5,7 @@ class_name LevelManager
 @export var levels: Array[PackedScene]
 
 
-@export var level_num = 0
+var level_num = 0
 
 var current_level: Level = null
 	
@@ -19,7 +19,7 @@ func goto_level(lvl: int) -> bool:
 	current_level = levels[lvl - 1].instantiate() as Level
 	add_child(current_level)
 	level_num = lvl
-	print(lvl, ' ' , level_num)
+	#print(lvl, ' ' , level_num)
 	return true
 
 func get_title() -> String:

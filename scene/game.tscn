@@ -10,6 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://cidgidj7q311m" path="res://scene/levels/level_2.tscn" id="6_qpk70"]
 [ext_resource type="PackedScene" uid="uid://bpi47xurf6172" path="res://scene/levels/level_4.tscn" id="7_17rxn"]
 [ext_resource type="Script" uid="uid://biiirrschfsxd" path="res://script/killzone.gd" id="7_qpk70"]
+[ext_resource type="PackedScene" uid="uid://bwk3kvhjt7dw2" path="res://scene/levels/level_5.tscn" id="9_ym5sv"]
+[ext_resource type="PackedScene" uid="uid://jlwfj3w2vndg" path="res://scene/levels/level_6.tscn" id="10_sng2h"]
+[ext_resource type="PackedScene" uid="uid://4teruruk3dlo" path="res://scene/levels/level_7.tscn" id="11_5g16k"]
+[ext_resource type="AudioStream" uid="uid://dm0orup322y32" path="res://asset/Chopin_-_Nocturne_op.9_No.2_128k.mp3" id="14_81276"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dbls1"]
 font_size = 30
@@ -223,7 +227,7 @@ text = "reset"
 
 [node name="LevelManager" type="Node2D" parent="." unique_id=1700020625]
 script = ExtResource("4_p1ry8")
-levels = Array[PackedScene]([ExtResource("1_dbls1"), ExtResource("6_qpk70"), ExtResource("6_ll5lq"), ExtResource("7_17rxn")])
+levels = Array[PackedScene]([ExtResource("1_dbls1"), ExtResource("6_qpk70"), ExtResource("6_ll5lq"), ExtResource("7_17rxn"), ExtResource("9_ym5sv"), ExtResource("10_sng2h"), ExtResource("11_5g16k")])
 metadata/_custom_type_script = "uid://tbo6ytofb7c0"
 
 [node name="Player" parent="." unique_id=2016638528 instance=ExtResource("2_33cqm")]
@@ -241,6 +245,11 @@ metadata/_custom_type_script = "uid://biiirrschfsxd"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=1341216502]
 position = Vector2(13, 438)
 shape = SubResource("WorldBoundaryShape2D_qpk70")
+
+[node name="Bgm" type="AudioStreamPlayer" parent="." unique_id=819775607]
+stream = ExtResource("14_81276")
+autoplay = true
+parameters/looping = true
 
 [connection signal="button_down" from="CanvasLayer/DevTool/VBoxContainer/HBoxContainer/GoBack" to="CanvasLayer/DevTool" method="_on_go_back_button_down"]
 [connection signal="button_down" from="CanvasLayer/DevTool/VBoxContainer/HBoxContainer/GotoButton" to="CanvasLayer/DevTool" method="_on_goto_button_button_down"]
