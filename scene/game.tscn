@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://f0u3lt1pmcma" path="res://script/game.gd" id="1_xwcet"]
 [ext_resource type="PackedScene" uid="uid://2ji8udlh41g3" path="res://scene/player.tscn" id="2_33cqm"]
 [ext_resource type="Script" uid="uid://etiuur1rwku5" path="res://script/level_indicator.gd" id="3_33cqm"]
+[ext_resource type="Script" uid="uid://c15r2i2aov2tx" path="res://script/dev_tool.gd" id="3_yq8tf"]
 [ext_resource type="Script" uid="uid://tbo6ytofb7c0" path="res://script/level_manager.gd" id="4_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://df7svgwckgwi8" path="res://scene/levels/level_3.tscn" id="6_ll5lq"]
 [ext_resource type="PackedScene" uid="uid://cidgidj7q311m" path="res://scene/levels/level_2.tscn" id="6_qpk70"]
@@ -176,9 +177,54 @@ horizontal_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/LevelIndicator" unique_id=1352722714]
 libraries/ = SubResource("AnimationLibrary_p1ry8")
 
+[node name="DevTool" type="Control" parent="CanvasLayer" unique_id=622363862]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_yq8tf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/DevTool" unique_id=1978389114]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -99.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/DevTool/VBoxContainer" unique_id=73060277]
+layout_mode = 2
+
+[node name="GoBack" type="Button" parent="CanvasLayer/DevTool/VBoxContainer/HBoxContainer" unique_id=325907140]
+layout_mode = 2
+text = "<"
+
+[node name="LevelLineEdit" type="LineEdit" parent="CanvasLayer/DevTool/VBoxContainer/HBoxContainer" unique_id=1374485362]
+layout_mode = 2
+placeholder_text = "level_idx"
+
+[node name="GotoButton" type="Button" parent="CanvasLayer/DevTool/VBoxContainer/HBoxContainer" unique_id=654285321]
+layout_mode = 2
+text = "go"
+
+[node name="GoFront" type="Button" parent="CanvasLayer/DevTool/VBoxContainer/HBoxContainer" unique_id=163694684]
+layout_mode = 2
+text = ">"
+
+[node name="ResetButton" type="Button" parent="CanvasLayer/DevTool/VBoxContainer" unique_id=1930300715]
+layout_mode = 2
+text = "reset"
+
 [node name="LevelManager" type="Node2D" parent="." unique_id=1700020625]
 script = ExtResource("4_p1ry8")
 levels = Array[PackedScene]([ExtResource("1_dbls1"), ExtResource("6_qpk70"), ExtResource("6_ll5lq"), ExtResource("7_17rxn")])
+level_idx = 3
 metadata/_custom_type_script = "uid://tbo6ytofb7c0"
 
 [node name="Player" parent="." unique_id=2016638528 instance=ExtResource("2_33cqm")]
@@ -196,3 +242,8 @@ metadata/_custom_type_script = "uid://biiirrschfsxd"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=1341216502]
 position = Vector2(13, 438)
 shape = SubResource("WorldBoundaryShape2D_qpk70")
+
+[connection signal="button_down" from="CanvasLayer/DevTool/VBoxContainer/HBoxContainer/GoBack" to="CanvasLayer/DevTool" method="_on_go_back_button_down"]
+[connection signal="button_down" from="CanvasLayer/DevTool/VBoxContainer/HBoxContainer/GotoButton" to="CanvasLayer/DevTool" method="_on_goto_button_button_down"]
+[connection signal="button_down" from="CanvasLayer/DevTool/VBoxContainer/HBoxContainer/GoFront" to="CanvasLayer/DevTool" method="_on_go_front_button_down"]
+[connection signal="button_down" from="CanvasLayer/DevTool/VBoxContainer/ResetButton" to="CanvasLayer/DevTool" method="_on_reset_button_button_down"]

@@ -1,21 +1,28 @@
 extends CharacterBody2D
 class_name Player
 
-const MOVE_SPEED := 2000.0
+const MOVE_SPEED := 1500.0
 const JUMP_STRENGTH := 400.0
 
 var jump_count := 0
+
 
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var jump_sound: AudioStreamPlayer = $JumpSound
 @onready var slain_sound: AudioStreamPlayer = $SlainSound
 
+# collision
+var last_coll_left := false
+var last_coll_right := false
+var last_coll_up := false
+var last_coll_down := false
+
 
 func _physics_process(delta: float) -> void:
 	var mv := Input.get_axis("move_left", "move_right")
 	
-	if is_on_floor():
+	if is_on_floor_manual():
 		velocity.x *= exp(-delta) * 0.95
 		jump_count = 0
 	else:
@@ -27,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		
 		velocity.x += mv * MOVE_SPEED * delta
 	else:
-		if is_on_floor():
+		if is_on_floor_manual():
 			animated_sprite_2d.play("idle")
 		else:
 			animated_sprite_2d.play("jump")
@@ -41,23 +48,53 @@ func _physics_process(delta: float) -> void:
 	
 	var x_magnitude : float = abs(velocity.x)
 	
-	move_and_slide()
+	# one way collision (manual)
+	collision_mask = 2  # just a normal solid wall
+	if velocity.x > 0:
+		collision_mask |= Global.ONEWAY_COLLISION_RIGHT
+	else:
+		collision_mask |= Global.ONEWAY_COLLISION_LEFT
+		
+	if move_and_collide(Vector2(velocity.x * delta, 0)) != null:
+		velocity.x = 0
+	
+	if velocity.y > 0:
+		collision_mask |= Global.ONEWAY_COLLISION_DOWN
+	else:
+		collision_mask |= Global.ONEWAY_COLLISION_UP
+	
+	if move_and_collide(Vector2(0, velocity.y * delta)) != null:
+		velocity.y = 0
+	
+	# one way collision prepare
+	collision_mask = Global.ONEWAY_COLLISION_LEFT
+	last_coll_left = move_and_collide(Vector2.ZERO) != null
+	
+	collision_mask = Global.ONEWAY_COLLISION_RIGHT
+	last_coll_right = move_and_collide(Vector2.ZERO) != null
+	
+	collision_mask = Global.ONEWAY_COLLISION_UP
+	last_coll_up = move_and_collide(Vector2.ZERO) != null
 
+	collision_mask = Global.ONEWAY_COLLISION_DOWN
+	last_coll_down = move_and_collide(Vector2.ZERO) != null
 
-	# 충돌 체크
+	# wall collision
 	for i in range(get_slide_collision_count()):
 		var col = get_slide_collision(i)
-		# 수직 벽이면 튕기게
-		if abs(col.get_normal().x) > 0.8 :  # 벽이 좌우
+		
+		if abs(col.get_normal().x) > 0.8 :
 			velocity.x = x_magnitude * col.get_normal().x * 0.5
-			#
-			#velocity.x = -velocity.x * -0.8
 
+
+func is_on_floor_manual() -> bool:
+	print(move_and_collide(Vector2(0, 20), true) != null)
+	return move_and_collide(Vector2(0, 20), true) != null
 
 func reset() -> void:
 	position = Vector2.ZERO
 	slain_sound.play(0.3)
 
 
-func _on_kill_checker_area_entered(area: Area2D) -> void:
+func _on_kill_checker_area_entered(_area: Area2D) -> void:
 	reset()

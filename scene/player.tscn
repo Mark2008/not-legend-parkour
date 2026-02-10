@@ -116,7 +116,7 @@ stream = ExtResource("5_s4jxa")
 
 [node name="KillChecker" type="Area2D" parent="." unique_id=963236887]
 collision_layer = 0
-collision_mask = 8
+collision_mask = 248
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillChecker" unique_id=903848647]
 position = Vector2(0, 3)
