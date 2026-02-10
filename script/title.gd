@@ -6,4 +6,11 @@ func _input(event: InputEvent) -> void:
 		return
 
 func start_game() -> void:
-	get_tree().change_scene_to_file("res://scene/game.tscn")
+	#get_tree().change_scene_to_file("res://scene/game.tscn")
+	if not SceneManager.is_transitioning:
+		SceneManager.change_scene(
+			"res://scene/game.tscn", {
+				"pattern_enter": "fade",
+				"pattern_leave": "fade",
+			}
+		)
