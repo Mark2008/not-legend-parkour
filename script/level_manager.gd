@@ -5,37 +5,22 @@ class_name LevelManager
 @export var levels: Array[PackedScene]
 
 
-@export var level_idx = 0
+@export var level_num = 0
 
 var current_level: Level = null
-
-func next_level() -> bool:
-	if level_idx >= len(levels):
-		return false
 	
-	if current_level != null:
-		current_level.queue_free()
-	
-	current_level = levels[level_idx].instantiate() as Level
-	add_child(current_level)
-	
-	level_idx += 1
-	return true
-	
-func goto_level(lvl_idx: int) -> bool:
-	if level_idx >= len(levels) or level_idx < 0:
+func goto_level(lvl: int) -> bool:
+	if lvl > len(levels) or lvl <= 0:
 		return false
 		
 	if current_level != null:
 		current_level.queue_free()
 		
-	current_level = levels[lvl_idx].instantiate() as Level
+	current_level = levels[lvl - 1].instantiate() as Level
 	add_child(current_level)
-	level_idx = lvl_idx + 1
+	level_num = lvl
+	print(lvl, ' ' , level_num)
 	return true
-
-func get_level() -> int:
-	return level_idx
 
 func get_title() -> String:
 	return current_level.title
@@ -73,4 +58,4 @@ func get_camera_cap_bottom() -> int:
 	return (rect.position.y + rect.size.y) * 16
 	
 func get_level_num() -> int:
-	return level_idx + 1
+	return level_num

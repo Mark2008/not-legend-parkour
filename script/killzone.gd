@@ -9,5 +9,4 @@ func _ready() -> void:
 	
 
 func _on_body_entered(_body: Node2D) -> void:
-	var game = get_tree().root.get_child(0) as Game
-	game.player_died()
+	Global.game.player_died()

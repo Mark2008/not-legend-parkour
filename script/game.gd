@@ -11,9 +11,11 @@ func _ready() -> void:
 	# register self to Global
 	Global.game = self
 	
-	next_level()
+	goto_level(1)
+	print(get_level_num())
 	
 func next_level() -> void:
+	print(get_level_num())
 	goto_level(get_level_num() + 1)
 	#var next_able := level_manager.next_level()
 	#if not next_able:
@@ -41,7 +43,7 @@ func goto_level(lvl_idx: int) -> void:
 	if not goto_able:
 		return
 		
-	var lvl := level_manager.get_level()
+	var lvl := level_manager.get_level_num()
 	var title := level_manager.get_title()
 	
 	player.position = Vector2.ZERO
