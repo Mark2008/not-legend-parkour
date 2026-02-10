@@ -178,6 +178,7 @@ horizontal_alignment = 1
 libraries/ = SubResource("AnimationLibrary_p1ry8")
 
 [node name="DevTool" type="Control" parent="CanvasLayer" unique_id=622363862]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -224,7 +225,6 @@ text = "reset"
 [node name="LevelManager" type="Node2D" parent="." unique_id=1700020625]
 script = ExtResource("4_p1ry8")
 levels = Array[PackedScene]([ExtResource("1_dbls1"), ExtResource("6_qpk70"), ExtResource("6_ll5lq"), ExtResource("7_17rxn")])
-level_idx = 3
 metadata/_custom_type_script = "uid://tbo6ytofb7c0"
 
 [node name="Player" parent="." unique_id=2016638528 instance=ExtResource("2_33cqm")]
