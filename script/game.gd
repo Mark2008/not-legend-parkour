@@ -8,28 +8,32 @@ class_name Game
 @onready var kill_zone: KillZone = $KillZone
 
 func _ready() -> void:
+	# register self to Global
+	Global.game = self
+	
 	next_level()
 	
 func next_level() -> void:
-	var next_able := level_manager.next_level()
-	if not next_able:
-		return
-	
-	var lvl := level_manager.get_level()
-	var title := level_manager.get_title()
-	
-	player.position = Vector2.ZERO
-	
-	level_indicator.present(lvl, title)
-	
-	# camera
-	camera_2d.limit_bottom = level_manager.get_camera_cap_bottom()
-	camera_2d.limit_left = level_manager.get_camera_cap_left()
-	camera_2d.limit_right = level_manager.get_camera_cap_right()
-	camera_2d.limit_top = level_manager.get_camera_cap_top()
-	
-	# killzone
-	kill_zone.position.y = level_manager.get_camera_cap_bottom() + 100
+	goto_level(get_level_num() + 1)
+	#var next_able := level_manager.next_level()
+	#if not next_able:
+		#return
+	#
+	#var lvl := level_manager.get_level()
+	#var title := level_manager.get_title()
+	#
+	#player.position = Vector2.ZERO
+	#
+	#level_indicator.present(lvl, title)
+	#
+	## camera
+	#camera_2d.limit_bottom = level_manager.get_camera_cap_bottom()
+	#camera_2d.limit_left = level_manager.get_camera_cap_left()
+	#camera_2d.limit_right = level_manager.get_camera_cap_right()
+	#camera_2d.limit_top = level_manager.get_camera_cap_top()
+	#
+	## killzone
+	#kill_zone.position.y = level_manager.get_camera_cap_bottom() + 100
 	
 	
 func goto_level(lvl_idx: int) -> void:

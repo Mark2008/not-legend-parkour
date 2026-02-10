@@ -14,8 +14,8 @@ func _on_reset_button_button_down() -> void:
 	game.reset()
 
 func _on_go_back_button_down() -> void:
-	game.goto_level(game.get_level_num() - 2)
-	print('[dev] going to ' + str(game.get_level_num() - 2))
+	game.goto_level(game.get_level_num() - 1)
+	print('[dev] going to ' + str(game.get_level_num() - 1))
 	
 func _on_go_front_button_down() -> void:
 	game.next_level()

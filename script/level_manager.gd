@@ -73,4 +73,4 @@ func get_camera_cap_bottom() -> int:
 	return (rect.position.y + rect.size.y) * 16
 	
 func get_level_num() -> int:
-	return level_idx
+	return level_idx + 1
