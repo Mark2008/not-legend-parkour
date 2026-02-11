@@ -26,15 +26,15 @@ var dev_dragging := false
 
 
 func _physics_process(delta: float) -> void:
-	## dev tool (dragging)
-	#if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		#if not dev_dragging and is_mouse_on_me():
-			#dev_dragging = true
-	#else:
-		#dev_dragging = false
-	#if dev_dragging:
-		#global_position = get_global_mouse_position()
-		#return
+	# dev tool (dragging)
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if not dev_dragging and is_mouse_on_me():
+			dev_dragging = true
+	else:
+		dev_dragging = false
+	if dev_dragging:
+		global_position = get_global_mouse_position()
+		return
 	
 	
 	# physics
