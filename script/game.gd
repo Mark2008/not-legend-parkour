@@ -4,7 +4,7 @@ class_name Game
 @onready var level_indicator: LevelIndicator = $CanvasLayer/LevelIndicator
 @onready var level_manager: LevelManager = $LevelManager
 @onready var player: Player = $Player
-@onready var camera_2d: Camera2D = $Player/Camera2D
+@onready var camera_2d: LimitTargetedCamera2D = $Player/LimitTargetedCamera2D
 @onready var kill_zone: KillZone = $KillZone
 
 #@export_group("devtool")
@@ -20,6 +20,11 @@ func _ready() -> void:
 	else:
 		goto_level(start_level)
 	
+func _process(delta: float) -> void:
+	level_manager.camera_expand_process(player.position)
+	print(camera_2d.get_screen_center_position() - global_position)
+	print(global_position)
+
 func next_level() -> void:
 	goto_level(get_level_num() + 1)
 	
@@ -40,18 +45,15 @@ func goto_level(lvl_idx: int) -> void:
 	level_indicator.present(lvl, title)
 	
 	# camera
-	camera_2d.limit_bottom = level_manager.get_camera_cap_bottom()
-	camera_2d.limit_left = level_manager.get_camera_cap_left()
-	camera_2d.limit_right = level_manager.get_camera_cap_right()
-	camera_2d.limit_top = level_manager.get_camera_cap_top()
+	camera_2d.set_both_left(level_manager.get_camera_cap_left())
+	camera_2d.set_both_right(level_manager.get_camera_cap_right())
+	camera_2d.set_both_top(level_manager.get_camera_cap_top())
+	camera_2d.set_both_bottom(level_manager.get_camera_cap_bottom())
 	
-	camera_2d.position_smoothing_enabled = false
-	camera_2d.global_position = Vector2(0, 0)
-	camera_2d.position_smoothing_enabled = true
+	#camera_2d.global_position = Vector2(0, -100)
+	#await get_tree().process_frame
+	camera_2d.global_position = Vector2.ZERO
 	
-	# damera expand: easteregg
-	
-
 	# killzone
 	kill_zone.position.y = level_manager.get_camera_cap_bottom()
 
@@ -66,3 +68,18 @@ func reset() -> void:
 	
 func get_level_num() -> int:
 	return level_manager.get_level_num()
+
+func _on_level_manager_camera_expanded_down(down: int) -> void:
+	camera_2d.limit_bottom = down
+
+func _on_level_manager_camera_expanded_left(left: int) -> void:
+	camera_2d.limit_left = left
+
+func _on_level_manager_camera_expanded_right(right: int) -> void:
+	camera_2d.limit_right = right
+
+func _on_level_manager_camera_expanded_up(up: int) -> void:
+	camera_2d.limit_top = up
+
+func _on_level_manager_found_easter(idx: int) -> void:
+	print('yay')

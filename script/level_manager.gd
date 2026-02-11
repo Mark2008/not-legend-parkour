@@ -3,11 +3,11 @@ class_name LevelManager
 
 
 
-signal camera_expanded_left(int)	# scala
-signal camera_expanded_right(int)	# scala
-signal camera_expanded_up(int)	# scala
-signal camera_expanded_down(int)	# scala
-signal found_easter(int) # idx
+signal camera_expanded_left(left: int)
+signal camera_expanded_right(right: int)
+signal camera_expanded_up(up: int)
+signal camera_expanded_down(down: int)
+signal found_easter(idx: int)
 
 const TILE_SIZE := 16
 
@@ -32,7 +32,7 @@ func camera_expand_process(player_position: Vector2) -> void:
 	for i in len(rects):
 		var rect := rects[i]
 		var rect_scaled := Rect2i(rect.position * TILE_SIZE, rect.size * TILE_SIZE)
-		
+
 		if rect_scaled.has_point(player_position) and not visited_easters[i]:
 			visited_easters[i] = true
 			

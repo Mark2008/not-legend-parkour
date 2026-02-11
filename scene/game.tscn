@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://b5tgmk5wep44k" path="res://scene/levels/level_11.tscn" id="14_i6gbm"]
 [ext_resource type="PackedScene" uid="uid://cu5tpx2308m17" path="res://scene/levels/level_12.tscn" id="15_ux4dc"]
 [ext_resource type="PackedScene" uid="uid://c041dj0vlv5ha" path="res://scene/levels/end_level.tscn" id="18_ww6yf"]
+[ext_resource type="Script" uid="uid://ddok67b33unx4" path="res://script/limit_targeted_camera.gd" id="20_1it6f"]
 
 [sub_resource type="Animation" id="Animation_33cqm"]
 length = 0.001
@@ -222,7 +223,6 @@ shader_parameter/blur_amount = 1.5
 texture_filter = 1
 script = ExtResource("1_xwcet")
 devtool_active = true
-start_level = 12
 metadata/_custom_type_script = "uid://f0u3lt1pmcma"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2046407469]
@@ -332,9 +332,14 @@ metadata/_custom_type_script = "uid://tbo6ytofb7c0"
 
 [node name="Player" parent="." unique_id=2016638528 instance=ExtResource("2_33cqm")]
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2078341534]
+[node name="LimitTargetedCamera2D" type="Camera2D" parent="Player" unique_id=1409279701]
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
+script = ExtResource("20_1it6f")
+metadata/_custom_type_script = "uid://ddok67b33unx4"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player/LimitTargetedCamera2D" unique_id=1836016433]
+root_node = NodePath("../..")
 
 [node name="KillZone" type="Area2D" parent="." unique_id=634570066]
 collision_layer = 0
@@ -355,3 +360,8 @@ parameters/looping = true
 [connection signal="button_down" from="CanvasLayer/DevTool/VBoxContainer/HBoxContainer/GotoButton" to="CanvasLayer/DevTool" method="_on_goto_button_button_down"]
 [connection signal="button_down" from="CanvasLayer/DevTool/VBoxContainer/HBoxContainer/GoFront" to="CanvasLayer/DevTool" method="_on_go_front_button_down"]
 [connection signal="button_down" from="CanvasLayer/DevTool/VBoxContainer/ResetButton" to="CanvasLayer/DevTool" method="_on_reset_button_button_down"]
+[connection signal="camera_expanded_down" from="LevelManager" to="." method="_on_level_manager_camera_expanded_down"]
+[connection signal="camera_expanded_left" from="LevelManager" to="." method="_on_level_manager_camera_expanded_left"]
+[connection signal="camera_expanded_right" from="LevelManager" to="." method="_on_level_manager_camera_expanded_right"]
+[connection signal="camera_expanded_up" from="LevelManager" to="." method="_on_level_manager_camera_expanded_up"]
+[connection signal="found_easter" from="LevelManager" to="." method="_on_level_manager_found_easter"]
