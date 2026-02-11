@@ -19,7 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://c8y3flw8gi4ss" path="res://scene/levels/level_10.tscn" id="13_0lu6w"]
 [ext_resource type="AudioStream" uid="uid://dm0orup322y32" path="res://asset/Chopin_-_Nocturne_op.9_No.2_128k.mp3" id="14_81276"]
 [ext_resource type="PackedScene" uid="uid://b5tgmk5wep44k" path="res://scene/levels/level_11.tscn" id="14_i6gbm"]
-[ext_resource type="PackedScene" uid="uid://c041dj0vlv5ha" path="res://scene/levels/level_12.tscn" id="15_ux4dc"]
+[ext_resource type="PackedScene" uid="uid://cu5tpx2308m17" path="res://scene/levels/level_12.tscn" id="15_ux4dc"]
+[ext_resource type="PackedScene" uid="uid://c041dj0vlv5ha" path="res://scene/levels/end_level.tscn" id="18_ww6yf"]
 
 [sub_resource type="Animation" id="Animation_33cqm"]
 length = 0.001
@@ -220,7 +221,8 @@ shader_parameter/blur_amount = 1.5
 [node name="Game" type="Node2D" unique_id=1508203413]
 texture_filter = 1
 script = ExtResource("1_xwcet")
-start_level = 10
+devtool_active = true
+start_level = 12
 metadata/_custom_type_script = "uid://f0u3lt1pmcma"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2046407469]
@@ -325,7 +327,7 @@ text = "reset"
 
 [node name="LevelManager" type="Node2D" parent="." unique_id=1700020625]
 script = ExtResource("4_p1ry8")
-levels = Array[PackedScene]([ExtResource("1_dbls1"), ExtResource("6_qpk70"), ExtResource("6_ll5lq"), ExtResource("7_17rxn"), ExtResource("9_ym5sv"), ExtResource("10_sng2h"), ExtResource("12_jhlss"), ExtResource("11_5g16k"), ExtResource("12_ve786"), ExtResource("13_0lu6w"), ExtResource("14_i6gbm"), ExtResource("15_ux4dc")])
+levels = Array[PackedScene]([ExtResource("1_dbls1"), ExtResource("6_qpk70"), ExtResource("6_ll5lq"), ExtResource("7_17rxn"), ExtResource("9_ym5sv"), ExtResource("10_sng2h"), ExtResource("12_jhlss"), ExtResource("11_5g16k"), ExtResource("12_ve786"), ExtResource("13_0lu6w"), ExtResource("14_i6gbm"), ExtResource("15_ux4dc"), ExtResource("18_ww6yf")])
 metadata/_custom_type_script = "uid://tbo6ytofb7c0"
 
 [node name="Player" parent="." unique_id=2016638528 instance=ExtResource("2_33cqm")]

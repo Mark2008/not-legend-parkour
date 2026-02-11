@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="not legend parkour"
-run/main_scene="uid://dutmdry1l3oer"
+run/main_scene="uid://bjgivfyq0ugi4"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="uid://yavvv1xkrkcs"
 

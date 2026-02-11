@@ -7,16 +7,24 @@ class_name Game
 @onready var camera_2d: Camera2D = $Player/Camera2D
 @onready var kill_zone: KillZone = $KillZone
 
+#@export_group("devtool")
+@export var devtool_active: bool = false
 @export var start_level: int = 1
 
 func _ready() -> void:
 	# register self to Global
 	Global.game = self
-	
-	goto_level(start_level)
+	if not devtool_active:
+		$CanvasLayer/DevTool.queue_free()
+		goto_level(1)
+	else:
+		goto_level(start_level)
 	
 func next_level() -> void:
 	goto_level(get_level_num() + 1)
+	
+func is_devtool_active() -> bool:
+	return devtool_active
 
 
 func goto_level(lvl_idx: int) -> void:
@@ -40,6 +48,9 @@ func goto_level(lvl_idx: int) -> void:
 	camera_2d.position_smoothing_enabled = false
 	camera_2d.global_position = Vector2(0, 0)
 	camera_2d.position_smoothing_enabled = true
+	
+	# damera expand: easteregg
+	
 
 	# killzone
 	kill_zone.position.y = level_manager.get_camera_cap_bottom()
