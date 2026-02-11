@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://c041dj0vlv5ha"]
 
-[ext_resource type="Script" uid="uid://b4vn274ib2u16" path="res://script/level.gd" id="1_smv4c"]
+[ext_resource type="Script" uid="uid://bykdek8y2vwwh" path="res://script/end_level.gd" id="1_35oro"]
 [ext_resource type="TileSet" uid="uid://4gmkkevi0oa4" path="res://asset/tileset.res" id="2_v06v8"]
 
 [node name="EndLevel" type="Node2D" unique_id=643309243]
-script = ExtResource("1_smv4c")
-title = "YO"
+script = ExtResource("1_35oro")
+title = "End"
 metadata/_custom_type_script = "uid://b4vn274ib2u16"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1283189102]
@@ -23,3 +23,11 @@ YOU ARE SUCH A PLATFORMER!!
 well this is all for now
 thank you for playing and have a nice day :D
 - dev -"
+
+[node name="Label2" type="Label" parent="." unique_id=1377611956]
+offset_left = -71.0
+offset_top = 92.0
+offset_right = 270.0
+offset_bottom = 245.0
+scale = Vector2(0.5247818, 0.5247818)
+text = "slime collected:"

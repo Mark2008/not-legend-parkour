@@ -267,6 +267,15 @@ offset_bottom = 1008.0
 text = "- click anywhere to start -"
 label_settings = SubResource("LabelSettings_4fdtc")
 
+[node name="NextIndicator" type="Label" parent="CanvasLayer/Control/NextIndicator" unique_id=1255390966]
+layout_mode = 0
+offset_left = 504.0
+offset_top = -946.0
+offset_right = 892.0
+offset_bottom = -891.0
+text = "Beta 2"
+label_settings = SubResource("LabelSettings_4fdtc")
+
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=935141492]
 texture_filter = 1
 position = Vector2(1365, 434.00006)

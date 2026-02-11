@@ -6,8 +6,6 @@
 [node name="Level10" type="Node2D" unique_id=1129136183]
 script = ExtResource("1_hbv6u")
 title = "Slithery Pits"
-camera_cap_left = 0
-camera_cap_right = 0
 metadata/_custom_type_script = "uid://b4vn274ib2u16"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1211137737]

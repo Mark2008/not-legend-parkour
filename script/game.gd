@@ -6,6 +6,8 @@ class_name Game
 @onready var player: Player = $Player
 @onready var camera_2d: LimitTargetedCamera2D = $Player/LimitTargetedCamera2D
 @onready var kill_zone: KillZone = $KillZone
+@onready var slime_factory: SlimeFactory = $SlimeFactory
+@onready var slime_guide: SlimeGuide = $SlimeFactory/SlimeGuide
 
 #@export_group("devtool")
 @export var devtool_active: bool = false
@@ -55,6 +57,9 @@ func goto_level(lvl_idx: int) -> void:
 	#await get_tree().process_frame
 	camera_2d.global_position = Vector2.ZERO
 	
+	# slime guide
+	slime_guide.queue_reset()
+	
 	# killzone
 	kill_zone.position.y = level_manager.get_camera_cap_bottom()
 
@@ -62,7 +67,10 @@ func flag_capture() -> void:
 	next_level()
 
 func collect_slime() -> void:
-	print('yay you collected slime!!')
+	slime_factory.add_slime()
+	
+func get_slime_count() -> int:
+	return slime_guide.get_slime_count()
 	
 func player_died() -> void:
 	player.reset()

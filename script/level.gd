@@ -13,8 +13,6 @@ class_name Level
 @export var camera_cap_right: int = 99999999
 @export var camera_cap_top: int = -99999999
 
-
-
 func get_used_rect() -> Rect2i:
 	return tile_map_layer.get_used_rect()
 	

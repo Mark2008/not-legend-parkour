@@ -11,7 +11,8 @@ config_version=5
 [application]
 
 config/name="not legend parkour"
-run/main_scene="uid://bjgivfyq0ugi4"
+config/version="beta 2"
+run/main_scene="uid://dutmdry1l3oer"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="uid://yavvv1xkrkcs"
 
@@ -24,7 +25,11 @@ SceneManager="*uid://j20v4cg7v8m1"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=2
+window/size/mode=3
+window/size/resizable=false
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+window/dpi/allow_hidpi=false
 
 [editor_plugins]
 
