@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://0rsim0lhr6uf"]
+
+[ext_resource type="SpriteFrames" uid="uid://doto8ijkwucpn" path="res://asset/smileframe.res" id="1_4i50l"]
+[ext_resource type="Script" uid="uid://cxlat5l5vih2y" path="res://script/slime_collectable.gd" id="1_53iw7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bwbrm"]
+radius = 9.0
+
+[node name="SlimeCollectable" type="Area2D" unique_id=1796219170]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_53iw7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1210721118]
+texture_filter = 1
+position = Vector2(0, -8)
+sprite_frames = ExtResource("1_4i50l")
+autoplay = "default"
+frame_progress = 0.1889755
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=933230227]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_bwbrm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

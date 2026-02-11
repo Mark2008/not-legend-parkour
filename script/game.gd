@@ -11,9 +11,12 @@ class_name Game
 @export var devtool_active: bool = false
 @export var start_level: int = 1
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	# register self to Global
 	Global.game = self
+
+func _ready() -> void:
+
 	if not devtool_active:
 		$CanvasLayer/DevTool.queue_free()
 		goto_level(1)
@@ -22,8 +25,6 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	level_manager.camera_expand_process(player.position)
-	print(camera_2d.get_screen_center_position() - global_position)
-	print(global_position)
 
 func next_level() -> void:
 	goto_level(get_level_num() + 1)
@@ -59,6 +60,9 @@ func goto_level(lvl_idx: int) -> void:
 
 func flag_capture() -> void:
 	next_level()
+
+func collect_slime() -> void:
+	print('yay you collected slime!!')
 	
 func player_died() -> void:
 	player.reset()
@@ -69,17 +73,20 @@ func reset() -> void:
 func get_level_num() -> int:
 	return level_manager.get_level_num()
 
+func get_player() -> Player:
+	return $Player
+
 func _on_level_manager_camera_expanded_down(down: int) -> void:
-	camera_2d.limit_bottom = down
+	camera_2d.limit_bottom_target = down
 
 func _on_level_manager_camera_expanded_left(left: int) -> void:
-	camera_2d.limit_left = left
+	camera_2d.limit_left_target = left
 
 func _on_level_manager_camera_expanded_right(right: int) -> void:
-	camera_2d.limit_right = right
+	camera_2d.limit_right_target = right
 
 func _on_level_manager_camera_expanded_up(up: int) -> void:
-	camera_2d.limit_top = up
+	camera_2d.limit_top_target = up
 
 func _on_level_manager_found_easter(idx: int) -> void:
 	print('yay')

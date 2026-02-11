@@ -21,7 +21,6 @@ var last_coll_down := false
 
 var on_floor := false
 
-
 var dev_dragging := false
 
 
@@ -131,7 +130,6 @@ func is_mouse_on_me() -> bool:
 			return true
 	return false
 
-
 func is_on_floor_manual() -> bool:
 	return on_floor
 
@@ -139,6 +137,8 @@ func reset() -> void:
 	position = Vector2.ZERO
 	slain_sound.play(0.3)
 
+func get_flip_h() -> bool:
+	return animated_sprite_2d.flip_h
 
 func _on_kill_checker_area_entered(_area: Area2D) -> void:
 	reset()

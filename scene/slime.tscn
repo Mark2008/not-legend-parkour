@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cfeexmo3rgj45"]
+
+[ext_resource type="Script" uid="uid://b8lp1t7jwbytw" path="res://script/slime.gd" id="1_08lxr"]
+[ext_resource type="SpriteFrames" uid="uid://doto8ijkwucpn" path="res://asset/smileframe.res" id="1_bwbrm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bwbrm"]
+size = Vector2(20, 15)
+
+[node name="Slime" type="CharacterBody2D" unique_id=453535531]
+script = ExtResource("1_08lxr")
+metadata/_custom_type_script = "uid://b8lp1t7jwbytw"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2062379055]
+texture_filter = 1
+sprite_frames = ExtResource("1_bwbrm")
+autoplay = "default"
+frame_progress = 0.10438394
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1821778450]
+position = Vector2(0, 8.5)
+shape = SubResource("RectangleShape2D_bwbrm")

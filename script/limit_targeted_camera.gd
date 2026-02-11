@@ -15,7 +15,7 @@ class_name LimitTargetedCamera2D
 @export var floated_limit_bottom: float = 0.0
 
 func _process(delta: float) -> void:
-	var smooth := exp(limit_target_smoothing * delta)
+	var smooth := exp(-delta) * limit_target_smoothing
 	floated_limit_left += (limit_left_target - floated_limit_left) / smooth
 	floated_limit_right += (limit_right_target - floated_limit_right) / smooth
 	floated_limit_top += (limit_top_target - floated_limit_top) / smooth

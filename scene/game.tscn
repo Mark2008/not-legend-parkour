@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://cu5tpx2308m17" path="res://scene/levels/level_12.tscn" id="15_ux4dc"]
 [ext_resource type="PackedScene" uid="uid://c041dj0vlv5ha" path="res://scene/levels/end_level.tscn" id="18_ww6yf"]
 [ext_resource type="Script" uid="uid://ddok67b33unx4" path="res://script/limit_targeted_camera.gd" id="20_1it6f"]
+[ext_resource type="Script" uid="uid://ix83c2438moo" path="res://script/slime_guide.gd" id="21_pp3pk"]
+[ext_resource type="PackedScene" uid="uid://cfeexmo3rgj45" path="res://scene/slime.tscn" id="22_b8t8i"]
 
 [sub_resource type="Animation" id="Animation_33cqm"]
 length = 0.001
@@ -331,6 +333,7 @@ levels = Array[PackedScene]([ExtResource("1_dbls1"), ExtResource("6_qpk70"), Ext
 metadata/_custom_type_script = "uid://tbo6ytofb7c0"
 
 [node name="Player" parent="." unique_id=2016638528 instance=ExtResource("2_33cqm")]
+process_priority = 1
 
 [node name="LimitTargetedCamera2D" type="Camera2D" parent="Player" unique_id=1409279701]
 zoom = Vector2(2, 2)
@@ -340,6 +343,16 @@ metadata/_custom_type_script = "uid://ddok67b33unx4"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player/LimitTargetedCamera2D" unique_id=1836016433]
 root_node = NodePath("../..")
+
+[node name="SlimeFactory" type="Node2D" parent="." unique_id=1978815742]
+
+[node name="SlimeGuide" type="Node" parent="SlimeFactory" unique_id=184348620]
+process_priority = -1
+script = ExtResource("21_pp3pk")
+metadata/_custom_type_script = "uid://ix83c2438moo"
+
+[node name="Slime" parent="SlimeFactory" unique_id=453535531 node_paths=PackedStringArray("guide") instance=ExtResource("22_b8t8i")]
+guide = NodePath("../SlimeGuide")
 
 [node name="KillZone" type="Area2D" parent="." unique_id=634570066]
 collision_layer = 0
