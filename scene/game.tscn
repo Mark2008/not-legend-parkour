@@ -7,6 +7,7 @@
 [ext_resource type="Shader" uid="uid://blggetuqnmyn7" path="res://asset/blur.gdshader" id="3_jrd6n"]
 [ext_resource type="Script" uid="uid://c15r2i2aov2tx" path="res://script/dev_tool.gd" id="3_yq8tf"]
 [ext_resource type="Script" uid="uid://tbo6ytofb7c0" path="res://script/level_manager.gd" id="4_p1ry8"]
+[ext_resource type="Texture2D" uid="uid://dd6hq8repsubb" path="res://asset/touchpad.svg" id="5_355h4"]
 [ext_resource type="PackedScene" uid="uid://df7svgwckgwi8" path="res://scene/levels/level_3.tscn" id="6_ll5lq"]
 [ext_resource type="PackedScene" uid="uid://cidgidj7q311m" path="res://scene/levels/level_2.tscn" id="6_qpk70"]
 [ext_resource type="PackedScene" uid="uid://bpi47xurf6172" path="res://scene/levels/level_4.tscn" id="7_17rxn"]
@@ -219,6 +220,30 @@ shadow_size = 12
 shader = ExtResource("3_jrd6n")
 shader_parameter/blur_amount = 1.5
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca6q5"]
+atlas = ExtResource("5_355h4")
+region = Rect2(0, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yerfe"]
+atlas = ExtResource("5_355h4")
+region = Rect2(0, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8t8i"]
+atlas = ExtResource("5_355h4")
+region = Rect2(400, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_355h4"]
+atlas = ExtResource("5_355h4")
+region = Rect2(400, 400, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abp7u"]
+atlas = ExtResource("5_355h4")
+region = Rect2(800, 0, 400, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he4o3"]
+atlas = ExtResource("5_355h4")
+region = Rect2(800, 400, 400, 400)
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qpk70"]
 
 [node name="Game" type="Node2D" unique_id=1508203413]
@@ -284,6 +309,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DevTool" type="Control" parent="CanvasLayer" unique_id=622363862]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -326,6 +352,26 @@ text = ">"
 [node name="ResetButton" type="Button" parent="CanvasLayer/DevTool/VBoxContainer" unique_id=1930300715]
 layout_mode = 2
 text = "reset"
+
+[node name="Node2D" type="Node2D" parent="CanvasLayer" unique_id=461253403]
+
+[node name="LeftTch" type="TouchScreenButton" parent="CanvasLayer/Node2D" unique_id=1195172779]
+position = Vector2(27, 654)
+texture_normal = SubResource("AtlasTexture_ca6q5")
+texture_pressed = SubResource("AtlasTexture_yerfe")
+action = "move_left"
+
+[node name="RightTch" type="TouchScreenButton" parent="CanvasLayer/Node2D" unique_id=1027608071]
+position = Vector2(449, 654)
+texture_normal = SubResource("AtlasTexture_b8t8i")
+texture_pressed = SubResource("AtlasTexture_355h4")
+action = "move_right"
+
+[node name="JumpTch" type="TouchScreenButton" parent="CanvasLayer/Node2D" unique_id=582999405]
+position = Vector2(1463, 654)
+texture_normal = SubResource("AtlasTexture_abp7u")
+texture_pressed = SubResource("AtlasTexture_he4o3")
+action = "jump"
 
 [node name="LevelManager" type="Node2D" parent="." unique_id=1700020625]
 script = ExtResource("4_p1ry8")

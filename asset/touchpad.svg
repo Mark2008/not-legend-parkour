@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="500"
+   height="500"
+   viewBox="0 0 132.29166 132.29167"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="touchpad.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="5.6568542"
+     inkscape:cx="141.0678"
+     inkscape:cy="66.379649"
+     inkscape:window-width="1920"
+     inkscape:window-height="1080"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="1.3229167"
+       spacingy="1.3229167"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <ellipse
+       style="fill:#000000;fill-opacity:0.371844;stroke-width:0.350021"
+       id="path1"
+       cx="6.614584"
+       cy="6.614584"
+       rx="6.614583"
+       ry="6.6145835" />
+    <path
+       id="rect1"
+       style="fill:#000000;fill-opacity:0.371844;stroke-width:0.350021"
+       d="M 6.5171663,2.8539009 2.7558002,6.6145837 6.5171663,10.375266 V 8.3359797 H 10.473369 V 4.8931877 H 6.5171663 Z" />
+    <ellipse
+       style="fill:#000000;fill-opacity:0.371844;stroke-width:0.350021"
+       id="circle2"
+       cx="-19.84375"
+       cy="6.614584"
+       transform="scale(-1,1)"
+       rx="6.614583"
+       ry="6.6145835" />
+    <path
+       id="path2"
+       style="fill:#000000;fill-opacity:0.371844;stroke-width:0.350021"
+       d="m 19.941167,2.8539009 3.761366,3.7606828 -3.761366,3.7606823 V 8.3359797 h -3.956202 v -3.442792 h 3.956202 z" />
+    <ellipse
+       style="fill:#404040;fill-opacity:0.371844;stroke-width:0.350021"
+       id="circle3"
+       cx="6.614583"
+       cy="19.84375"
+       rx="6.614583"
+       ry="6.6145835" />
+    <path
+       id="path3"
+       style="fill:#000000;fill-opacity:0.371844;stroke-width:0.350021"
+       d="M 6.517165,16.083068 2.7557989,19.84375 6.517165,23.604434 v -2.039287 h 3.956202 V 18.122354 H 6.517165 Z" />
+    <ellipse
+       style="fill:#404040;fill-opacity:0.371844;stroke-width:0.350021"
+       id="circle4"
+       cx="-19.843748"
+       cy="19.84375"
+       transform="scale(-1,1)"
+       rx="6.614583"
+       ry="6.6145835" />
+    <path
+       id="path4"
+       style="fill:#000000;fill-opacity:0.371844;stroke-width:0.350021"
+       d="m 19.941166,16.083068 3.761366,3.760682 -3.761366,3.760684 v -2.039287 h -3.956202 v -3.442793 h 3.956202 z" />
+    <ellipse
+       style="fill:#000000;fill-opacity:0.371844;stroke-width:0.350021"
+       id="ellipse1"
+       cx="-33.072914"
+       cy="6.614584"
+       transform="scale(-1,1)"
+       rx="6.614583"
+       ry="6.6145835" />
+    <path
+       id="rect8"
+       style="fill:#000000;fill-opacity:0.3662588;stroke-width:0.201853"
+       d="m 32.670261,3.2736016 c -1.422615,0.060942 -2.917452,1.6394109 -3.323476,6.6838169 H 33.00116 C 32.885724,5.878201 33.413403,4.7680736 34.397608,5.7641243 L 33.611174,6.9771295 36.799043,7.1298523 35.78879,3.6189833 35.116898,4.6551285 C 34.583289,3.9004315 33.643629,3.2319047 32.670261,3.2736016 Z" />
+    <ellipse
+       style="fill:#3e3e3e;fill-opacity:0.37254903;stroke-width:0.350021"
+       id="ellipse8"
+       cx="-33.072922"
+       cy="19.84375"
+       transform="scale(-1,1)"
+       rx="6.614583"
+       ry="6.6145835" />
+    <path
+       id="path8"
+       style="fill:#000000;fill-opacity:0.366259;stroke-width:0.201853"
+       d="m 32.670267,16.502768 c -1.422615,0.06094 -2.917452,1.639411 -3.323476,6.683817 h 3.654375 c -0.115436,-4.079217 0.412243,-5.189345 1.396448,-4.193294 l -0.786434,1.213005 3.187869,0.152723 -1.010253,-3.510869 -0.671892,1.036145 c -0.533609,-0.754697 -1.473269,-1.423224 -2.446637,-1.381527 z" />
+  </g>
+</svg>
